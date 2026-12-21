@@ -35,7 +35,8 @@
 
   A single project-entry should not add a second row, but a genuine promotion
   should. So we dedupe on company + that stripped title: two entries that are
-  the same role split by project collapse to one row, while Applied Scientist
+  the same role split by project collapse to one row (dated from the earliest
+  entry's start to the latest entry's end), while Applied Scientist
   and Senior Applied Scientist at the same company both show — the promotion
   reads as a progression on the timeline.
 {% endcomment %}
@@ -50,9 +51,25 @@
       {% assign role_key = item.company | append: '::' | append: role %}
       {% if seen_roles contains role_key %}{% continue %}{% endif %}
       {% assign seen_roles = seen_roles | push: role_key %}
+      {% comment %}
+        Keys run newest-first, so this row is the role's latest entry (its end
+        date is right) — but its start must come from the role's EARLIEST
+        entry, the last match in that same order.
+      {% endcomment %}
+      {% assign row_start = item.start_date %}
+      {% for k2 in keys %}
+        {% assign i2 = k2 | split: ':::' | last | plus: 0 %}
+        {% assign other = merged[i2] %}
+        {% assign other_role = other.position | split: ' · ' | first %}
+        {% if other.company == item.company and other_role == role %}
+          {% assign row_start = other.start_date %}
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      {% assign row_start = item.start_date %}
     {% endif %}
     <li class="timeline__item">
-      <span class="timeline__date">{{ item.start_date | slice: 0, 4 }}</span>
+      <span class="timeline__date">{{ row_start | append: '' | slice: 0, 4 }}</span>
       <div class="timeline__body">
         {% if item.company %}
           <span class="timeline__title">{{ role }}</span>
@@ -62,7 +79,7 @@
           <span class="timeline__org">{{ item.institution }}</span>
         {% endif %}
         <span class="timeline__meta">
-          {{ item.start_date -}}
+          {{ row_start -}}
           {%- if item.end_date %} — {{ item.end_date }}{% endif -%}
           {%- if item.location %} · {{ item.location }}{% endif %}
         </span>

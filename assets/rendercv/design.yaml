@@ -32,3 +32,7 @@ design:
     # "PGDBA" — the 5-char degree overran the column and collided with the
     # institution name. Widened so it clears with a gap.
     degree_width: 2cm
+    # Default 4.15cm leaves a wide empty gutter beside every bullet. 3.6cm
+    # still fits the longest cell ("Aug 2022 – May 2024", "1 year 10 months")
+    # and gives each bullet back enough width to keep the CV on two pages.
+    date_and_location_width: 3.6cm
