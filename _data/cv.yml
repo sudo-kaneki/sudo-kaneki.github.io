@@ -159,8 +159,10 @@ cv:
           - L. Murray
           - M. Takac
           - S. Lahlou
-        date: 2026-06
-        journal: "arXiv preprint (arXiv:2606.24346)"
+        # Accepted Dec 2026; dated to the conference (Athens, 9–14 Mar 2027).
+        # Drop "to appear" once the proceedings are out.
+        date: 2027-03
+        journal: "EACL 2027 Industry Track (to appear) · arXiv:2606.24346"
         doi:
         url: https://arxiv.org/abs/2606.24346
 
