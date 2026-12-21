@@ -25,20 +25,35 @@ cv:
     experience:
       # One Inception role shown as its real promotion: Applied Scientist on
       # EnergyAI (2024-07 → 2026-04) → Senior Applied Scientist on Machine-
-      # Readable Government (2026-04 → present). Each title period is its own
-      # entry — RenderCV bullets every highlight, so a real entry is the only
-      # way to a flush-left header, and two entries let the promotion read
-      # plainly. The homepage timeline (_includes/timeline.liquid) dedupes by
-      # company AND title, so both roles show as a progression instead of
-      # collapsing into one row.
+      # Readable Government (2026-04 → 2026-09) and then AI Chief of Staff
+      # (2026-10 → present). Each title/project period is its own entry —
+      # RenderCV bullets every highlight, so a real entry is the only way to a
+      # flush-left header. The homepage timeline (_includes/timeline.liquid)
+      # dedupes by company AND title, so the promotion shows as a progression
+      # while the two Senior projects collapse into one row dated from the
+      # earlier start.
       #
       # Keyword bolding is deliberate: 2–3 load-bearing terms per bullet so a
       # recruiter (and an ATS-skimming human) gets the gist from the bold words
       # alone. Bolding is markdown, so it renders on the /cv/ page and the PDF.
       - company: Inception42
+        position: Senior Applied Scientist · AI Chief of Staff (ADEO Abu Dhabi)
+        start_date: 2026-10
+        end_date: present
+        location: Abu Dhabi, UAE
+        summary:
+        highlights:
+          - "Built a production **multi-agent “Chief of Staff” platform** (**FastAPI + LangGraph**) that turns siloed project, meeting, email, and document data into **grounded, source-cited executive briefings** and risk insights for government leadership"
+          - "Architected a **supervisor-routed chat graph** dispatching to **seven specialist agents** (project, meeting, person, briefing, etc.) over a **ReAct tool-calling loop**, with real-time SSE streaming, card-based brief boxes, and Redis-checkpointed multi-turn memory with rolling context summarization"
+          - "Engineered a **hybrid RAG pipeline** across MongoDB, **Qdrant vector search**, live source-system data via the **Model Context Protocol (MCP)**, and web search — with dynamic tool binding, cross-loop deduplication, and per-source canonical-vocabulary normalization"
+          - "Designed a **document-priority & chronology policy** performing **claim-level extraction** and oldest-to-newest reconciliation, enforcing leadership-document precedence over supporting sources, with coverage diagnostics and incremental caching (tenant/directive-scoped TTL)"
+          - "Built a **Meeting Intelligence pipeline** (gate → enrich → analyze → synthesize) that hydrates attendee, project, and mail context, runs **map/reduce summarization**, and blends LLM-generated factors with a **deterministic readiness scorer** for auditable 1–3 ratings"
+          - "Implemented **dual-workload LLM routing** (DeepSeek for chat/reasoning, GLM 5.2 with configurable reasoning-effort) behind a unified client factory with fallback chains and Redis-backed concurrency guards; shipped async **RabbitMQ** risk-analysis jobs, **Langfuse + OpenTelemetry** observability, and **90%+ test coverage** via an Azure Pipelines CI/CD gate"
+
+      - company: Inception42
         position: Senior Applied Scientist · Machine-Readable Government (DGE Abu Dhabi)
         start_date: 2026-04
-        end_date: present
+        end_date: 2026-09
         location: Abu Dhabi, UAE
         summary:
         highlights:
@@ -57,20 +72,20 @@ cv:
         summary:
         highlights:
           - "Led design and development of advanced **RAG systems** for upstream **oil & gas** operations, handling structured and unstructured data to deliver context-aware responses"
-          - "Optimized the RAG pipeline with **Azure Document Intelligence** for PDF parsing and **dynamic semantic chunking**, minimising context loss"
+          - "Optimized the RAG pipeline with **Azure Document Intelligence** for PDF parsing and **dynamic semantic chunking**, minimizing context loss"
           - "**Fine-tuned Meta's LLaMA 70B** (PEFT and full fine-tuning) and **LoRA-tuned Qwen3-Embedding-8B** with **model merging** (arXiv:2601.04720) for superior domain-specific retrieval"
           - "Built an end-to-end **evaluation framework** auditing every RAG stage — OCR, chunking, retrieval accuracy, generation fidelity — for systematic performance tracking"
           - "**Benchmarked** state-of-the-art and open-source **LLMs and embedding models** on oil & gas domain data"
           - "Built a **Chatbot Arena-style evaluation frontend** for direct LLM comparison and ran **load / stress testing** for production deployment"
 
       - company: Boston Consulting Group
-        position: Data Scientist Intern
+        position: Forward Deployed AI Scientist Intern
         start_date: 2023-10
         end_date: 2024-04
         location: Mumbai, India
         summary:
         highlights:
-          - "Increased call **transcription accuracy** by analysing audio to identify language and tailor transcription strategies"
+          - "Increased call **transcription accuracy** by analyzing audio to identify language and tailor transcription strategies"
           - "Built a complete **audio-processing pipeline** — **VAD** noise reduction, **Mel-Spectrogram** features, and a **TDNN language-identification** model"
           - "**Fine-tuned Whisper** with hyper-parameter tuning for Indian languages, significantly improving transcription fidelity"
           - "Engineered a **QA module** to flag recurring lines and timestamp discrepancies; used **GPT-3.5 and XLM-RoBERTa** for business-category classification"
@@ -82,7 +97,7 @@ cv:
         details: "LLMs, RAG, Fine-tuning (LoRA/PEFT), TTS, STT, NLP, Embeddings, Transformers, Reinforcement Learning"
 
       - label: MLOps & Engineering
-        details: "Docker, Kubernetes, FastAPI, Azure, Databricks, vLLM, Gradio, OpenTelemetry, Postgres/SQLModel, Load Testing, Production Deployment"
+        details: "Docker, Kubernetes, FastAPI, Azure, Terraform, Databricks, vLLM, Gradio, Redis, RabbitMQ, OpenTelemetry, Postgres/SQLModel, MongoDB, Qdrant, Load Testing, Production Deployment"
 
       - label: Statistics & Mathematics
         details: "Time Series, Stochastic Processes, Bayesian Inference, Measure Theory, Statistical Learning"
@@ -91,7 +106,7 @@ cv:
         details: "Python, R, Haskell, C++, JavaScript"
 
       - label: Frameworks & Tools
-        details: "PyTorch, LangChain, Hugging Face, OpenAI Agents SDK, Langfuse, verl, vLLM"
+        details: "PyTorch, LangChain, LangGraph, Hugging Face, OpenAI Agents SDK, Model Context Protocol (MCP), Langfuse, verl"
 
     education:
       - institution: Indian Institute of Technology Kharagpur
@@ -115,7 +130,6 @@ cv:
         highlights:
           - "Relevant Coursework: Measure Theory, Stochastic Process, Operator Theory, Ergodic Theory"
           - "**Thesis:** Angle & Distance Estimates and Kazhdan Constants"
-          - Full academic scholarship and tuition fee waiver
 
       - institution: Chennai Mathematical Institute
         area: Mathematics and Theoretical Computer Science
@@ -126,7 +140,6 @@ cv:
         summary:
         highlights:
           - "Relevant Coursework: Probability, Algebra, Topology, Manifolds, Riemannian Geometry, Algorithms"
-          - Full academic scholarship and tuition fee waiver
 
     publications:
       - title: "PETRA: Transforming Web Text for Petroleum-Engineering Domain Adaptation"
@@ -156,7 +169,7 @@ cv:
           - "**W. Bhattacharya**"
           - et al.
         date: 2024-11
-        journal: "SPE Journal (SPE-229701-MS) — presented at ADIPEC 2024"
+        journal: "ADIPEC 2024, Society of Petroleum Engineers (SPE-229701-MS)"
         doi:
         url: https://onepetro.org/SPEADIP/proceedings/24ADIP/24ADIP/D021S033R003/579034
 
@@ -178,7 +191,7 @@ cv:
         date: 2017
 
       - label: CMI Full Scholarship
-        details: "Full academic scholarship and tuition fee waiver for both the B.Sc. and the M.Sc., awarded by Chennai Mathematical Institute."
+        details: "Full academic scholarship and tuition fee waiver for both the B.Sc. and the M.Sc."
         date: 2017
 
     leadership:
@@ -190,19 +203,12 @@ cv:
         details: "Mentored Mathematics and Physics Olympiad aspirants for four years (2017–2021)."
         date: 2017
 
-    languages:
-      - label: English
-        details: Fluent
+    # Languages and interests share one section: each is a single line, and
+    # two section headers (plus one row per language) pushed the PDF onto a
+    # third page.
+    languages_and_interests:
+      - label: Languages
+        details: "Bengali (Native), English (Fluent), Hindi (Fluent), Spanish (Beginner)"
 
-      - label: Bengali
-        details: Native
-
-      - label: Hindi
-        details: Fluent
-
-      - label: Spanish
-        details: Beginner
-
-    interests:
-      - label: Research
+      - label: Research Interests
         details: "World Models, Reinforcement Learning, LLMs, Speech AI, Quantitative Finance, Game Development"
